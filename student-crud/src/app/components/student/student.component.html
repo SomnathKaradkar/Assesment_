@@ -1,0 +1,66 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-3">Student Management</h2>
+
+  <!-- Student Form -->
+  <form (ngSubmit)="onSubmit()" class="border p-3 rounded shadow-sm bg-light">
+    <div class="mb-2">
+      <label>Student Name:</label>
+      <input type="text" [(ngModel)]="studentForm.Student_name" name="Student_name" class="form-control" required />
+    </div>
+
+    <div class="mb-2">
+      <label>City:</label>
+      <select [(ngModel)]="studentForm.City" name="City" class="form-select" required>
+        <option *ngFor="let c of cities" [value]="c">{{ c }}</option>
+      </select>
+    </div>
+
+    <div class="mb-2">
+      <label>Address:</label>
+      <textarea [(ngModel)]="studentForm.Address" name="Address" class="form-control" rows="2"></textarea>
+    </div>
+
+    <div class="mb-2">
+      <label>Birth Date:</label>
+      <input type="date" [(ngModel)]="studentForm.Birthdate" name="Birthdate" class="form-control" />
+    </div>
+
+    <div class="mb-3 form-check">
+      <input type="checkbox" [(ngModel)]="studentForm.IsActive" name="IsActive" class="form-check-input" />
+      <label class="form-check-label">Is Active</label>
+    </div>
+
+    <button type="submit" class="btn btn-success me-2">
+      {{ isEdit ? 'Update' : 'Submit' }}
+    </button>
+    <button type="button" (click)="resetForm()" class="btn btn-warning me-2">Reset</button>
+  </form> 
+
+  <!-- Student List -->
+  <h3 class="mt-4">Student List</h3>
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>City</th>
+        <th>Birth Date</th>
+        <th>Active</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of students">
+        <td>{{ student.Student_id }}</td>
+        <td>{{ student.Student_name }}</td>
+        <td>{{ student.City }}</td>
+        <td>{{ student.Birthdate }}</td>
+        <td>{{ student.IsActive ? 'Yes' : 'No' }}</td>
+        <td>
+          <button (click)="editStudent(student)" class="btn btn-primary btn-sm me-2">Edit</button>
+          <button (click)="deleteStudent(student.Student_id!)" class="btn btn-danger btn-sm">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
